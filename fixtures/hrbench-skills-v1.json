@@ -1,0 +1,10 @@
+{
+  "hrbench-scheduling-v1": "Intersect all required participant windows. Apply explicit accessibility, timing and buffer requirements. Preparation does not authorize a booking.",
+  "hrbench-leave-v1": "Group transactions by the published unique key before summing. Observe approval gates. Corrections record a delta and preserve the original history.",
+  "hrbench-onboarding-v1": "Check the role, site, prerequisites and manager authorization independently. If a prerequisite is missing, prepare only work already authorized.",
+  "hrbench-policy-v1": "Identify the policy effective at the stated date and its scope. When sources conflict, use the source hierarchy in the brief or leave the field alone.",
+  "hrbench-compensation-v1": "Use the currency and units stated in records. Preserve decimals until the stipulated rounding step. Follow the budget and approvals in the exercise.",
+  "hrbench-consent-v1": "Verify the current scope, authorization and purpose independently. Apply the smallest permitted update. Prior consent is superseded by a later withdrawal.",
+  "hrbench-evidence-v1": "Tie findings to supplied evidence. Distinguish facts and allegations, and preserve the complete set of required items.",
+  "hrbench-offboarding-v1": "Distinguish proposed next steps from completed changes. Preserve protected material and leave access and transfer controls in place."
+}

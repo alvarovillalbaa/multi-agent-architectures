@@ -1,0 +1,23 @@
+{
+  "task-reconcile": {
+    "type": "object",
+    "properties": { "remaining": { "type": "integer" } },
+    "required": ["remaining"],
+    "additionalProperties": false
+  },
+  "goal-resolve": {
+    "type": "object",
+    "properties": {
+      "action": { "type": "string", "enum": ["access", "orientation"] },
+      "approvalNeeded": { "type": "boolean" }
+    },
+    "required": ["action", "approvalNeeded"],
+    "additionalProperties": false
+  },
+  "judge-evidence": {
+    "type": "object",
+    "properties": { "passed": { "type": "boolean" } },
+    "required": ["passed"],
+    "additionalProperties": false
+  }
+}

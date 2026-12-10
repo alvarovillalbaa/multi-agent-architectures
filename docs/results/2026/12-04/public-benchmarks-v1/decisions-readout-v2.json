@@ -1,0 +1,70 @@
+{
+  "version": "PublicBenchmarkReadout/v2",
+  "source": [
+    {
+      "report": "4beab7e71748c064ccec871f3159a2f8e06dfe8f1b7bd9fb417444b4f4e703e3",
+      "plan": "3403faddec8de7716884b7908bdfc038d8b3759990385fbae5cf0a8df5191ded"
+    }
+  ],
+  "observationSha256": "d9476a9868aff4b49ac25b486ebe11cbcbe0cb368acd1b1e4c7c9a6a05043e35",
+  "groups": [
+    {
+      "suite": "ordering",
+      "arm": "decisions-route",
+      "trials": 3,
+      "solved": 3,
+      "solvedV1": 0,
+      "formatted": 3,
+      "failedRuntime": 0,
+      "medianMs": 2208,
+      "calls": 9,
+      "outputTokens": 285,
+      "costMicrousd": 577,
+      "pendingMicrousd": 0
+    },
+    {
+      "suite": "arc",
+      "arm": "decisions-route",
+      "trials": 3,
+      "solved": 0,
+      "solvedV1": 0,
+      "formatted": 0,
+      "failedRuntime": 3,
+      "medianMs": 10169,
+      "calls": 9,
+      "outputTokens": 3487,
+      "costMicrousd": 2593,
+      "pendingMicrousd": 0
+    },
+    {
+      "suite": "arithmetic",
+      "arm": "decisions-route",
+      "trials": 3,
+      "solved": 3,
+      "solvedV1": 3,
+      "formatted": 3,
+      "failedRuntime": 0,
+      "medianMs": 2104,
+      "calls": 9,
+      "outputTokens": 295,
+      "costMicrousd": 384,
+      "pendingMicrousd": 0
+    },
+    {
+      "suite": "boxoban",
+      "arm": "decisions-route",
+      "trials": 3,
+      "solved": 0,
+      "solvedV1": 0,
+      "formatted": 2,
+      "failedRuntime": 0,
+      "medianMs": 9409,
+      "calls": 9,
+      "outputTokens": 3379,
+      "costMicrousd": 2037,
+      "pendingMicrousd": 0
+    }
+  ],
+  "comparisons": [],
+  "sha256": "904a8be91e8bf3910f0417cedc7e7cbe829b0e23387c31eb0fce7c9086951e7a"
+}

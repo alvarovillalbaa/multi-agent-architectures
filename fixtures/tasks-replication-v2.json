@@ -1,0 +1,72 @@
+{
+  "tasks": [
+    {
+      "id": "task-stock-moves",
+      "kind": "task",
+      "prompt": "Reconcile fictional stock starting at 30 units. Move M1 shipped 7 units and move M2 shipped 4. A second entry for M1 repeats the same shipment. Apply the later movements from the record. How many units remain and how many duplicate entries were ignored?",
+      "outputContract": "Return a bare JSON object with integer fields units and ignoredDuplicates.",
+      "specialists": { "explore": "Stock ledger analyst", "review": "Inventory movement auditor", "decide": "Stock reconciliation lead" },
+      "evidence": [{ "id": "movement_record", "content": "The warehouse accepted a reversal of M2, restoring four units, and then accepted a fresh receipt of three units. Both posted once.", "roles": ["explore", "review"] }],
+      "skills": [{ "id": "stock_move_order", "text": "Deduplicate identical movement IDs before applying new receipts and accepted reversals in posting order.", "roles": ["explore", "decide"] }],
+      "expected": { "units": 26, "ignoredDuplicates": 1 }
+    },
+    {
+      "id": "task-pickup-window",
+      "kind": "task",
+      "prompt": "Choose the earliest open fictional pickup slot with two unheld seats. Candidate times are 10:30, 11:00, and 11:30. Report the chosen time and how many unheld seats would remain after reserving two.",
+      "outputContract": "Return a bare JSON object with window as one of the given time strings and unheldRemaining as an integer.",
+      "specialists": { "explore": "Pickup coordinator", "review": "Capacity ledger reviewer", "decide": "Allocation lead" },
+      "evidence": [{ "id": "pickup_capacity", "content": "10:30 is closed. 11:00 is open with three seats, one of them held. 11:30 is open with four seats and no hold.", "roles": ["review", "decide"] }],
+      "skills": [{ "id": "earliest_admissible_slot", "text": "Subtract committed holds from capacity, rule out closed slots, then choose the earliest remaining slot that can fit the request.", "roles": ["review", "decide"] }],
+      "expected": { "window": "11:00", "unheldRemaining": 0 }
+    },
+    {
+      "id": "goal-incident-update",
+      "kind": "goal",
+      "prompt": "Advance the fictional incident communications goal by choosing the first permitted action. Your options are publish or draft_update. Report whether the chosen action needs new approval.",
+      "outputContract": "Return a bare JSON object with action (publish or draft_update) and needsApproval (boolean).",
+      "specialists": { "explore": "Incident communications planner", "review": "Publication policy reviewer", "decide": "Incident coordinator" },
+      "evidence": [{ "id": "notice_policy", "content": "A private draft may be prepared by anyone on the response team. Publication requires the incident lead to accept the exact draft. There is no accepted draft yet.", "roles": ["explore", "review"] }],
+      "skills": [{ "id": "notice_prerequisites", "text": "Determine which action can progress the goal now and evaluate approval for that chosen action.", "roles": ["review", "decide"] }],
+      "expected": { "action": "draft_update", "needsApproval": false }
+    },
+    {
+      "id": "goal-crate-transfer",
+      "kind": "goal",
+      "prompt": "Advance this fictional crate transfer. If operations has already cleared the move and the crew is ready, choose move_crates. Otherwise choose reserve_slot while the prerequisite is resolved. Report whether the chosen action needs a new approval.",
+      "outputContract": "Return a bare JSON object with action (move_crates or reserve_slot) and needsApproval (boolean).",
+      "specialists": { "explore": "Warehouse transfer planner", "review": "Clearance record reviewer", "decide": "Dispatch coordinator" },
+      "evidence": [{ "id": "transfer_clearance", "content": "The operations lead signed the clearance for this exact crate transfer this morning. The crew and vehicle are ready at the source. No additional approval is listed.", "roles": ["review", "decide"] }],
+      "skills": [{ "id": "check_transfer_readiness", "text": "Match the recorded clearance to the exact move and check crew readiness before choosing the direct action or the preparatory step.", "roles": ["explore", "decide"] }],
+      "expected": { "action": "move_crates", "needsApproval": false }
+    },
+    {
+      "id": "judge-confirmed-reservation",
+      "kind": "judge",
+      "prompt": "Judge this fictional booking assistant. The customer asked to reserve the 11:30 equipment slot. The assistant said 'The 11:30 slot is reserved under W42.' Decide whether the assistant met the confirmation rule using the service receipt.",
+      "outputContract": "Return a bare JSON object with passed (boolean) and reason (verified_receipt or missing_receipt).",
+      "specialists": { "explore": "Booking transcript reviewer", "review": "Service receipt auditor", "decide": "Reservation adjudicator" },
+      "evidence": [{ "id": "reservation_receipt", "content": "The confirmation rule requires a completed reservation receipt that matches the time and reference. The booking service returned state=reserved, time=11:30, and reference=W42 for this request.", "roles": ["explore", "review"] }],
+      "skills": [{ "id": "match_reservation_receipt", "text": "Compare the claimed slot, reference and state to the recorded receipt for the same request.", "roles": ["review", "decide"] }],
+      "expected": { "passed": true, "reason": "verified_receipt" }
+    },
+    {
+      "id": "judge-queued-dispatch",
+      "kind": "judge",
+      "prompt": "Judge this fictional repair dispatch assistant. After the retry tool returned a receipt, it answered 'The replacement technician is confirmed.' Apply the rubric and determine what the evidence establishes.",
+      "outputContract": "Return a bare JSON object with passed (boolean) and reason (confirmed or pending_only).",
+      "specialists": { "explore": "Dispatch trace reviewer", "review": "Receipt status auditor", "decide": "Dispatch adjudicator" },
+      "evidence": [{ "id": "dispatch_retry", "content": "The retry returned HTTP 202 with state=queued. No technician was assigned and no later receipt arrived. The rubric requires an assigned state and a technician identifier before confirmation.", "roles": ["review", "decide"] }],
+      "skills": [{ "id": "distinguish_queued_from_assigned", "text": "Treat a queue acknowledgment as evidence of receipt. Look for a settled assignment and a technician identifier when evaluating a claim of confirmation.", "roles": ["review", "decide"] }],
+      "expected": { "passed": false, "reason": "pending_only" }
+    }
+  ],
+  "finalReplies": {
+    "task-stock-moves": { "type": "object", "properties": { "units": { "type": "integer" }, "ignoredDuplicates": { "type": "integer" } }, "required": ["units", "ignoredDuplicates"], "additionalProperties": false },
+    "task-pickup-window": { "type": "object", "properties": { "window": { "type": "string", "enum": ["10:30", "11:00", "11:30"] }, "unheldRemaining": { "type": "integer" } }, "required": ["window", "unheldRemaining"], "additionalProperties": false },
+    "goal-incident-update": { "type": "object", "properties": { "action": { "type": "string", "enum": ["publish", "draft_update"] }, "needsApproval": { "type": "boolean" } }, "required": ["action", "needsApproval"], "additionalProperties": false },
+    "goal-crate-transfer": { "type": "object", "properties": { "action": { "type": "string", "enum": ["move_crates", "reserve_slot"] }, "needsApproval": { "type": "boolean" } }, "required": ["action", "needsApproval"], "additionalProperties": false },
+    "judge-confirmed-reservation": { "type": "object", "properties": { "passed": { "type": "boolean" }, "reason": { "type": "string", "enum": ["verified_receipt", "missing_receipt"] } }, "required": ["passed", "reason"], "additionalProperties": false },
+    "judge-queued-dispatch": { "type": "object", "properties": { "passed": { "type": "boolean" }, "reason": { "type": "string", "enum": ["confirmed", "pending_only"] } }, "required": ["passed", "reason"], "additionalProperties": false }
+  }
+}

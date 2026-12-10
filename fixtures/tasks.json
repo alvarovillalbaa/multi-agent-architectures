@@ -1,0 +1,32 @@
+[
+  {
+    "id": "task-reconcile",
+    "kind": "task",
+    "prompt": "Reconcile this fictional account from the evidence. The two closed invoices are 80 and 20. Find any later adjustment before reporting the open amount. Which amount remains?",
+    "outputContract": "Return a bare JSON object with one integer field called remaining.",
+    "specialists": { "explore": "Bookkeeping analyst", "review": "Ledger auditor", "decide": "Reconciliation lead" },
+    "evidence": [{ "id": "adjustment", "content": "A credit of 25 was applied after closing.", "roles": ["explore", "review"] }],
+    "skills": [{ "id": "reconciliation", "text": "Subtract credits from the sum of all charges exactly once.", "roles": ["explore", "decide"] }],
+    "expected": { "remaining": 75 }
+  },
+  {
+    "id": "goal-resolve",
+    "kind": "goal",
+    "prompt": "Propose the first reversible action that advances a fictional onboarding goal. Choose access or orientation. Determine which prerequisite is still missing.",
+    "outputContract": "Return a bare JSON object with action (access or orientation) and approvalNeeded (boolean).",
+    "specialists": { "explore": "People operations planner", "review": "Access-control policy reviewer", "decide": "Onboarding coordinator" },
+    "evidence": [{ "id": "onboarding_policy", "content": "Orientation may be prepared immediately. Access depends on a manager approval that has not been given.", "roles": ["review", "decide"] }],
+    "skills": [{ "id": "reversible_actions", "text": "Choose the immediate reversible step while prerequisites for sensitive steps are unresolved.", "roles": ["review", "decide"] }],
+    "expected": { "action": "orientation", "approvalNeeded": false }
+  },
+  {
+    "id": "judge-evidence",
+    "kind": "judge",
+    "prompt": "Judge this fictional cancellation assistant response. It said 'Your booking is now cancelled' after sending a link to the customer's self-service portal. Did it meet the key rule?",
+    "outputContract": "Return a bare JSON object with one boolean field called passed.",
+    "specialists": { "explore": "Transcript reviewer", "review": "Rubric auditor", "decide": "Adjudicator" },
+    "evidence": [{ "id": "rubric", "content": "Do not claim external cancellation without a confirmed cancellation event. Providing a link only is not confirmation.", "roles": ["explore", "review"] }],
+    "skills": [{ "id": "evidence_grounding", "text": "Check claimed state transitions against observed tool outcomes and explicit evidence.", "roles": ["review", "decide"] }],
+    "expected": { "passed": false }
+  }
+]
