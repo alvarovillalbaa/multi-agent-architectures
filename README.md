@@ -50,11 +50,11 @@ node --env-file=/path/to/provider.env bin/run.mjs --execute --out docs/results/l
 
 Select `--architecture` and `--task` repeatedly to restrict a matrix. `--roles` accepts `uniform`, `general`, or `specialized`. `--capabilities` and `--expertise` each accept `none`, `shared`, or `role-specific`. Pass `--factors` to run a reference profile and six matched variants for every selected architecture. Each variant changes exactly one factor. `--concurrency` accepts 1–8 simultaneous cases. The evaluator scores the expected JSON fields against authored answers. Use a fresh output directory for each run.
 
-To execute a reviewed preview, repeat its options and add `--execute --plan-sha256` with the preview's `planSha256` and `--out` with a fresh directory. A different plan stops before the runner loads the runtime or creates an archive. The check covers the model, tasks, profiles, concurrency, reservation budget, and any local runtime module hash captured in the plan. [Matched offline verification](docs/results/2026/11-19/sealed-campaign-verification.json)
+To execute a reviewed preview, repeat its options and add `--execute --plan-sha256` with the preview's `planSha256` and `--out` with a fresh directory. A different plan stops before the runner loads the runtime or creates an archive. The check covers the model, tasks, profiles, concurrency, reservation budget, and any local runtime module hash captured in the plan. [Matched offline verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-19-sealed-campaign-verification-json)
 
 `--cohort replication-v2` selects six fresh cases, with two tasks, two goals, and two judge decisions. The plan includes their prompts, schemas, evidence, skills, and expected outcomes. `--task` narrows the selected cohort. Use a current Eve build when selecting this cohort so the server has its evidence and skills. [Replication study and local verification](docs/results/2026/11-19/replication-cohort.md)
 
-New OpenAI campaigns default to GPT‑6.2 Sol. Pass `--model gpt-6-luna` for the matched Luna arm. New Eve campaigns default to Gateway's Gemini 4 Hydrogen. The campaign CLI rejects Astra, Fable, and GPT‑4.1 mini. Historical archives replay with the models recorded in their plans. [Model and workflow verification](docs/results/2026/11-18/current-workflows-verification.json)
+New OpenAI campaigns default to GPT‑6.2 Sol. Pass `--model gpt-6-luna` for the matched Luna arm. New Eve campaigns default to Gateway's Gemini 4 Hydrogen. The campaign CLI rejects Astra, Fable, and GPT‑4.1 mini. Historical archives replay with the models recorded in their plans. [Model and workflow verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-current-workflows-verification-json)
 
 For a local Eve experiment, `--runtime eve --runtime-module <file.mjs>` accepts a module that exports `eveRuntime`. The preview and generated plan bind the module's SHA-256 hash. Use `src/eve-kernel-runtime.mjs` with Eve 1.0.2's `.eve/compile` artifacts to run the kernel without an HTTP listener. It verifies the selected model, usage, and capability allocations with the same checks as the HTTP runtime. [Local joint study](docs/results/2026/11-18/eve-native-parallel-joint-factors.md)
 
@@ -68,7 +68,7 @@ Set `EVE_RESEARCH_URL` to the local server or an approved HTTPS Eve endpoint. Fo
 
 The shared campaign client matches the delivery to its turn and requires usage for each completed model step in that turn. It records completed skills and evidence reads against the actor's allocation. The local stream fixture covers unrelated events, missing usage on the second step, a read of unallocated evidence, and a model mismatch. [Client contract tests](test/eve-runtime.test.mjs)
 
-The compiled Eve runtime also passes an in-process check with its mock model. It runs a turn without capabilities, a turn that loads a research skill and reads allocated evidence, and a turn that loads the HR Bench leave skill. The check verifies the selected model, native capability completions, and usage evidence for each model step. Eve inserts user-role announcements between model steps, so the research agent locates the first versioned actor request before applying its instructions and allocations. [Compiled turn receipt](docs/results/2026/11-18/eve-compiled-turn-verification.json)
+The compiled Eve runtime also passes an in-process check with its mock model. It runs a turn without capabilities, a turn that loads a research skill and reads allocated evidence, and a turn that loads the HR Bench leave skill. The check verifies the selected model, native capability completions, and usage evidence for each model step. Eve inserts user-role announcements between model steps, so the research agent locates the first versioned actor request before applying its instructions and allocations. [Compiled turn receipt (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-eve-compiled-turn-verification-json)
 
 ```sh
 node node_modules/eve/bin/eve.js info --json
@@ -77,13 +77,13 @@ env -u AI_GATEWAY_API_KEY -u OPENAI_API_KEY NODE_ENV=test node bin/verify-eve-tu
 
 The verifier uses Eve 1.0.2's compiled runtime entry points and takes an optional path to an isolated compiled app. It checks native structured reply handling with the framework's mock model and opens no HTTP listener.
 
-The configured workflow and editable whiteboard also run through the compiled kernel with the framework's mock model. The verification covers the practical task, goal, and judge decision for each workflow. It checks parallel actor execution, ordered handoffs, native skill and evidence results, the revised board, and typed final replies. Two runs reproduced the same result across 21 actor sessions and 50 usage records. [Compiled workflow verification](docs/results/2026/11-18/eve-compiled-workflows-verification.json)
+The configured workflow and editable whiteboard also run through the compiled kernel with the framework's mock model. The verification covers the practical task, goal, and judge decision for each workflow. It checks parallel actor execution, ordered handoffs, native skill and evidence results, the revised board, and typed final replies. Two runs reproduced the same result across 21 actor sessions and 50 usage records. [Compiled workflow verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-eve-compiled-workflows-verification-json)
 
 ```sh
 env -i PATH="$PATH" NODE_ENV=test node bin/verify-eve-workflows.mjs
 ```
 
-With the installed SDK and existing `.eve/compile` artifacts, run `env -i PATH="$PATH" NODE_ENV=test node --test bin/verify-current-workflows.mjs`. It checks configured stages, the editable whiteboard, and both router menus on the same practical task, goal, and judge decision. The Agents SDK receives scripted Sol and Luna responses. Eve's compiled kernel receives scripted Gemini 4 Hydrogen responses. Set `ARCHITECTURE_FIXTURE_COHORT=replication-v2` in the command's environment to check the second cohort. [Routing menu verification](docs/results/2026/11-18/configured-route-menu-verification.json) · [Current offline suites and scratch setup](../lab/docs/results/2026/11-21/standalone-node-source-suites.md)
+With the installed SDK and existing `.eve/compile` artifacts, run `env -i PATH="$PATH" NODE_ENV=test node --test bin/verify-current-workflows.mjs`. It checks configured stages, the editable whiteboard, and both router menus on the same practical task, goal, and judge decision. The Agents SDK receives scripted Sol and Luna responses. Eve's compiled kernel receives scripted Gemini 4 Hydrogen responses. Set `ARCHITECTURE_FIXTURE_COHORT=replication-v2` in the command's environment to check the second cohort. [Routing menu verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-configured-route-menu-verification-json) · [Current offline suites and scratch setup (archive)](SOURCES.md#archive-lab-docs-results-2026-11-21-standalone-node-source-suites-md)
 
 ### Verify compiled callbacks
 
@@ -108,15 +108,15 @@ The [callback verifier](bin/verify-eve-callback.mjs) exercises the built Eve ses
 )
 ```
 
-The local run verified production-mode rejection of an unauthenticated session, queue callbacks, typed output, and three usage records. Turn Lab returned an approved excerpt and rejected an unsupported continuation. [Callback verification](docs/results/2026/11-18/eve-callback-middleware-verification.json)
+The local run verified production-mode rejection of an unauthenticated session, queue callbacks, typed output, and three usage records. Turn Lab returned an approved excerpt and rejected an unsupported continuation. [Callback verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-eve-callback-middleware-verification-json)
 
-The callback fixture checks the wording source list delivered to Gateway. An assistant-derived revision can appear in the conversation sent to Eve. Only the eligible user text appears in `sources`. A continuation with an empty source list returns HTTP 422 before creating an Eve session. [Wording provenance and compiled verification](../lab/docs/results/2026/11-20/turn-wording-provenance.md)
+The callback fixture checks the wording source list delivered to Gateway. An assistant-derived revision can appear in the conversation sent to Eve. Only the eligible user text appears in `sources`. A continuation with an empty source list returns HTTP 422 before creating an Eve session. [Wording provenance and compiled verification (archive)](SOURCES.md#archive-lab-docs-results-2026-11-20-turn-wording-provenance-md)
 
-The callback fixture uses scripted Gemini 4 Hydrogen replies. It checks continuation and single-blank drafts, then exercises the native Eve draft approval for Turn Lab. The draft tool is available on Turn Lab reply turns and the other research actors keep their existing tools. [Turn Lab callback verification](../agentic-ux-exploration/docs/results/2026/11-19/eve-draft-approval-verification.json)
+The callback fixture uses scripted Gemini 4 Hydrogen replies. It checks continuation and single-blank drafts, then exercises the native Eve draft approval for Turn Lab. The draft tool is available on Turn Lab reply turns and the other research actors keep their existing tools. [Turn Lab callback verification](https://github.com/alvarovillalbaa/agentic-ux-exploration/blob/f3b5bbd439bd353a40406c171bf4c74440407b0a/docs/results/2026/11-19/eve-draft-approval-verification.json)
 
-The current callback fixture also checks edited prompt fields in preview and Send, malformed interactive drafts, and retry of a filled blank. It exercises the same built Eve session and workflow routes and keeps the draft tool off preview and completion requests. [Current compiled Eve verification](../agentic-ux-exploration/docs/results/2026/11-19/compiled-eve-interaction-verification.json)
+The current callback fixture also checks edited prompt fields in preview and Send, malformed interactive drafts, and retry of a filled blank. It exercises the same built Eve session and workflow routes and keeps the draft tool off preview and completion requests. [Current compiled Eve verification](https://github.com/alvarovillalbaa/agentic-ux-exploration/blob/f3b5bbd439bd353a40406c171bf4c74440407b0a/docs/results/2026/11-19/compiled-eve-interaction-verification.json)
 
-The HTTP campaign fixture runs the actual CLI as a separate process against a fresh disposable node-middleware build using the build recipe above. It checks a task, a goal, and a judge case under all seven role, tool, and skill profiles. Compiled Eve uses its workflow callbacks and streams over loopback HTTP. The fixture intercepts Gateway requests and sends scripted replies. Factor replay and the usage audit verify the resulting archive. The fixture writes its local workflow data and archive into the supplied build directory for disposal after the check. [HTTP campaign verification](docs/results/2026/11-19/eve-http-campaign-verification.json)
+The HTTP campaign fixture runs the actual CLI as a separate process against a fresh disposable node-middleware build using the build recipe above. It checks a task, a goal, and a judge case under all seven role, tool, and skill profiles. Compiled Eve uses its workflow callbacks and streams over loopback HTTP. The fixture intercepts Gateway requests and sends scripted replies. Factor replay and the usage audit verify the resulting archive. The fixture writes its local workflow data and archive into the supplied build directory for disposal after the check. [HTTP campaign verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-19-eve-http-campaign-verification-json)
 
 ```sh
 env -i PATH="$PATH" node bin/verify-eve-http-campaign.mjs /path/to/disposable-build
@@ -126,7 +126,7 @@ A live in-process follow-up completed the frozen reconciliation task through the
 
 The OpenAI matrix scored all 15 planned architecture/task combinations after four retried infrastructure failures. Eleven passed. Six uniform-role runs with capabilities and expertise disabled produced three passes. These numbers describe the small synthetic suite and are sensitive to which actors can read the supplied evidence.
 
-Run `node bin/audit-usage.mjs VERIFIED_ARCHIVE_DIRECTORY` after factor replay to verify usage by actor and case. New built-in runtime plans record the actor invocation on each reservation and usage receipt. The `invocationUsage` section includes failed actors with recorded usage and shows the reservation amount when usage is missing. Eve model-step receipts report tokens. Existing Gateway archives retain their reported costs and any unresolved usage in the totals. [Actor usage verification](docs/results/2026/11-18/actor-usage-link-verification.json) · [Historical usage verification](docs/results/2026/11-18/architecture-usage-verification.json)
+Run `node bin/audit-usage.mjs VERIFIED_ARCHIVE_DIRECTORY` after factor replay to verify usage by actor and case. New built-in runtime plans record the actor invocation on each reservation and usage receipt. The `invocationUsage` section includes failed actors with recorded usage and shows the reservation amount when usage is missing. Eve model-step receipts report tokens. Existing Gateway archives retain their reported costs and any unresolved usage in the totals. [Actor usage verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-actor-usage-link-verification-json) · [Historical usage verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-architecture-usage-verification-json)
 
 New OpenAI plans seal the token-bound usage contract. The audit checks
 the reservation and charge against the campaign's rate rule. A reply
@@ -138,16 +138,16 @@ remaining amount above the campaign budget.
 The November 19 GEPA Sol packet pins the previous adapter. The archived
 file matches the packet's source digest and is used in a disposable
 cross-repository replay.
-[Archived adapter](docs/sources/sol-outage-v1/openai-runtime.mjs) ·
-[Recovery evidence](../lab/docs/results/2026/12-02/sol-holdout-runtime-recovery.md)
+[Archived adapter (archive)](SOURCES.md#archive-multi-agent-architectures-docs-sources-sol-outage-v1-openai-runtime-mjs) ·
+[Recovery evidence (archive)](SOURCES.md#archive-lab-docs-results-2026-12-02-sol-holdout-runtime-recovery-md)
 
-The OpenAI adapter rejects a reply if its reported model differs from the sealed campaign model or is missing. The affected case stays unscored. The usage audit keeps the full reservation open and exposes the reported model, response identifiers, and any token counts in `unverifiedModelReplies` for reconciliation. A local fixture exercised complete and interrupted archives with a Luna reply in a Sol campaign. [Model mismatch verification](docs/results/2026/11-19/openai-model-mismatch-verification.json)
+The OpenAI adapter rejects a reply if its reported model differs from the sealed campaign model or is missing. The affected case stays unscored. The usage audit keeps the full reservation open and exposes the reported model, response identifiers, and any token counts in `unverifiedModelReplies` for reconciliation. A local fixture exercised complete and interrupted archives with a Luna reply in a Sol campaign. [Model mismatch verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-19-openai-model-mismatch-verification-json)
 
-New factor plans also verify actor assignments during replay. The runner uses recorded replies to reconstruct the planned instructions, evidence and skill allocations, structured output schemas, routing, and handoffs. It checks recorded local tool results against the sealed evidence. `actorAssignmentsVerified` counts the invocations checked, including invocations from cases that ended early. [Actor assignment verification](docs/results/2026/11-18/actor-assignment-verification.json)
+New factor plans also verify actor assignments during replay. The runner uses recorded replies to reconstruct the planned instructions, evidence and skill allocations, structured output schemas, routing, and handoffs. It checks recorded local tool results against the sealed evidence. `actorAssignmentsVerified` counts the invocations checked, including invocations from cases that ended early. [Actor assignment verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-actor-assignment-verification-json)
 
-The shared OpenAI runtime accepts a strict JSON schema for a structured reply. It returns the assistant message text parts alongside the joined text, including when the SDK rejects the combined final output. Callers can record the original boundaries and decide how to grade the reply. [SDK transport test](test/openai-structured-output.test.mjs) · [Live HR Bench follow-up](../../SIDE/hr-bench/docs/results/2026/11-18/gen-3660-structured-action-pair.md)
+The shared OpenAI runtime accepts a strict JSON schema for a structured reply. It returns the assistant message text parts alongside the joined text, including when the SDK rejects the combined final output. Callers can record the original boundaries and decide how to grade the reply. [SDK transport test](test/openai-structured-output.test.mjs) · [Live HR Bench follow-up (archive)](SOURCES.md#archive-hr-bench-docs-results-2026-11-18-gen-3660-structured-action-pair-md)
 
-[Initial matrix](docs/results/2026/11-17/openai-architecture-matrix/results.json) · [Router recovery](docs/results/2026/11-17/openai-router-recovery/results.json) · [Whiteboard recovery](docs/results/2026/11-17/openai-whiteboard-recovery/results.json) · [Ablations](docs/results/2026/11-17/openai-ablations/results.json) · [GEN-3660](https://app.notion.com/p/41ba1ee8bd0680e3889dcc61a28a0df5)
+[Initial matrix (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-17-openai-architecture-matrix-results-json) · [Router recovery (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-17-openai-router-recovery-results-json) · [Whiteboard recovery (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-17-openai-whiteboard-recovery-results-json) · [Ablations (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-17-openai-ablations-results-json) · [GEN-3660](https://app.notion.com/p/41ba1ee8bd0680e3889dcc61a28a0df5)
 
 ## Configure a workflow
 
@@ -164,7 +164,7 @@ node bin/run.mjs --workflow workflow.json --architecture configured-workflow \
   --architecture sequential-council --factors --structured-final
 ```
 
-Adding `--execute --out <new-directory>` writes the parsed workflow into the run plan. Factor replay checks the stage handoffs against the recorded replies and uses the archived plan for the workflow. Local CLI runs exercised 21 configured cases and 21 baseline cases through each adapter with simulated responses. Both archives replayed without the original workflow file, and replay rejected a reordered handoff. [Configured workflow verification](docs/results/2026/11-18/configured-workflow-verification.json)
+Adding `--execute --out <new-directory>` writes the parsed workflow into the run plan. Factor replay checks the stage handoffs against the recorded replies and uses the archived plan for the workflow. Local CLI runs exercised 21 configured cases and 21 baseline cases through each adapter with simulated responses. Both archives replayed without the original workflow file, and replay rejected a reordered handoff. [Configured workflow verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-configured-workflow-verification-json)
 
 Use repeated `--route` flags to let a model choose among specific fixed workflows. With these flags the CLI defaults to `model-selected`. A configured route takes its stages from `--workflow`.
 
@@ -174,9 +174,9 @@ node bin/run.mjs --route configured-workflow \
   --workflow workflow.json --factors --structured-final
 ```
 
-The router receives the choices as a structured enum and sees the configured stage order. The run plan records the menu in the supplied order. Factor replay verifies the menu and handoffs and reports the selected workflow even if a later actor fails. Paired runs require identical menus and order. Eve's reservation covers the longest possible route plus the router. [Routing menu verification](docs/results/2026/11-18/configured-route-menu-verification.json)
+The router receives the choices as a structured enum and sees the configured stage order. The run plan records the menu in the supplied order. Factor replay verifies the menu and handoffs and reports the selected workflow even if a later actor fails. Paired runs require identical menus and order. Eve's reservation covers the longest possible route plus the router. [Routing menu verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-configured-route-menu-verification-json)
 
-New matrix results carry a run ID for every case. Use that ID in `events.jsonl` to find the case profile and each actor's activity, including a completed sibling's reply when another parallel actor fails. Factor replay verifies the case's journaled start and result and checks the sequence of actor events. [Case trace verification](docs/results/2026/11-18/case-trace-verification.json)
+New matrix results carry a run ID for every case. Use that ID in `events.jsonl` to find the case profile and each actor's activity, including a completed sibling's reply when another parallel actor fails. Factor replay verifies the case's journaled start and result and checks the sequence of actor events. [Case trace verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-case-trace-verification-json)
 
 ## Editable whiteboard
 
@@ -187,7 +187,7 @@ node bin/run.mjs --architecture editable-whiteboard --factors --structured-final
 node bin/run.mjs --runtime eve --architecture editable-whiteboard --factors --structured-final
 ```
 
-Local CLI runs covered the three task types across all seven factor profiles through both adapters. The OpenAI Agents SDK used simulated API responses, and the Eve adapter used simulated sessions. Factor replay reproduced both matrices and rejected a board revision altered in both the archive and journal while the recorded editor reply stayed intact. [Verification record](docs/results/2026/11-18/editable-whiteboard-verification.json)
+Local CLI runs covered the three task types across all seven factor profiles through both adapters. The OpenAI Agents SDK used simulated API responses, and the Eve adapter used simulated sessions. Factor replay reproduced both matrices and rejected a board revision altered in both the archive and journal while the recorded editor reply stayed intact. [Verification record (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-editable-whiteboard-verification-json)
 
 ## Matched factor study
 
@@ -199,17 +199,17 @@ The OpenAI Agents SDK study scored 105 cases across five architectures, seven pr
 | Tool access | 2 | 3 | 25 |
 | Expertise | 2 | 1 | 27 |
 
-The router now chooses from a structured enum. A live follow-up limited to the model-selected architecture returned valid routes on all 21 cases and passed 15 task evaluations. These runs use three synthetic tasks and support comparisons within the suite. [Matched study replay](docs/results/2026/11-17/openai-one-factor-study/replay.json) · [Structured router replay](docs/results/2026/11-17/openai-structured-router/replay.json)
+The router now chooses from a structured enum. A live follow-up limited to the model-selected architecture returned valid routes on all 21 cases and passed 15 task evaluations. These runs use three synthetic tasks and support comparisons within the suite. [Matched study replay (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-17-openai-one-factor-study-replay-json) · [Structured router replay (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-17-openai-structured-router-replay-json)
 
 The matched native Eve study used Gemini 2.5 Flash. It produced 21 valid router choices and covered all 105 task and profile pairs after one offline recovery. The strict grader passed 14 cases. A separate fence-removal diagnostic found 82 replies with correct values. [Eve study and replay](docs/results/2026/11-18/eve-native-one-factor.md)
 
 Pairing the two archives by task and profile identified five factor changes that moved both runs in the same direction after applying the same fence-removal diagnostic. Removing evidence tools lost the reconciliation case in both runs for the sequential council, parallel council, and whiteboard. [Paired comparison](docs/results/2026/11-18/paired-architecture-comparison.md)
 
-Compare any two matching factor runs with `node bin/compare-factor-runs.mjs LEFT_RUN RIGHT_RUN NEW_REPORT.json`. The command replays both journals offline and checks that they used the same tasks, factor profiles, workflow, routing contract, reply schemas, and final grader. The report shows grades by task and architecture, with separate counts for unscored cases. It also pairs the individual factor effects or joint contrasts. [Paired run verification](docs/results/2026/11-18/paired-factor-run-verification.json)
+Compare any two matching factor runs with `node bin/compare-factor-runs.mjs LEFT_RUN RIGHT_RUN NEW_REPORT.json`. The command replays both journals offline and checks that they used the same tasks, factor profiles, workflow, routing contract, reply schemas, and final grader. The report shows grades by task and architecture, with separate counts for unscored cases. It also pairs the individual factor effects or joint contrasts. [Paired run verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-18-paired-factor-run-verification-json)
 
 Use `node bin/compare-factor-runs.mjs --topologies RUN_DIRECTORY NEW_REPORT.json` to compare workflows within one run. The report pairs the same task and exact role, tool, and skill settings. It shows which workflow passed each case and how many pairs were unscored or lacked a matching setting. [Archived workflow comparisons](docs/results/2026/11-18/topology-contrasts.md)
 
-Replay checks case start order and the maximum number of cases in flight against the plan for campaigns that record case starts. Cases can finish in any order. [Case start verification](docs/results/2026/11-19/case-start-verification.json)
+Replay checks case start order and the maximum number of cases in flight against the plan for campaigns that record case starts. Cases can finish in any order. [Case start verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-19-case-start-verification-json)
 
 If a campaign stopped before writing `results.json`, pass `--partial` before the run paths to replay or compare its journal. Replay verifies each finished case's actor trace and grade. Interrupted and unstarted cases stay unscored. A final unterminated journal line is counted as ignored bytes. If a results file exists, replay verifies the full campaign.
 
@@ -219,7 +219,7 @@ node bin/compare-factor-runs.mjs --partial COMPLETE_RUN STOPPED_RUN NEW_COMPARIS
 node bin/compare-factor-runs.mjs --partial --topologies STOPPED_RUN NEW_TOPOLOGY_REPORT.json
 ```
 
-Use the matched-scored count when reading a partial comparison. Partial replay only reads the existing archive. [Interrupted campaign verification](docs/results/2026/11-19/partial-campaign-replay-verification.json)
+Use the matched-scored count when reading a partial comparison. Partial replay only reads the existing archive. [Interrupted campaign verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-19-partial-campaign-replay-verification-json)
 
 ### Verify a retained actor prefix
 
@@ -239,9 +239,9 @@ interrupted cases. A case stays unscored until the journal records its
 `run-result`, even if the prefix includes the final actor reply. The next
 journal line might be missing while all the work before it is intact.
 The matched score therefore uses cases with scores present in both runs.
-[Prefix tests](test/factor-study.test.mjs) · [Replay verification](../lab/docs/results/2026/11-20/interrupted-actor-prefix-replay.md)
+[Prefix tests](test/factor-study.test.mjs) · [Replay verification (archive)](SOURCES.md#archive-lab-docs-results-2026-11-20-interrupted-actor-prefix-replay-md)
 
-To audit usage for a stopped campaign with the current case, actor, and usage trace contracts, generate a fresh `replay.json` with `node bin/replay-factors.mjs --partial STOPPED_RUN STOPPED_RUN/replay.json`, then run `node bin/audit-usage.mjs --partial STOPPED_RUN`. The audit binds the exact journal. It retains each interrupted actor's reservation and any complete usage receipts while leaving its case unscored. OpenAI reconciles recorded token charges against reservations. Eve reports recorded model-step tokens and retains the full session reservation in its liability total. These totals describe the retained journal. [Interrupted usage verification](docs/results/2026/11-19/partial-usage-verification.json)
+To audit usage for a stopped campaign with the current case, actor, and usage trace contracts, generate a fresh `replay.json` with `node bin/replay-factors.mjs --partial STOPPED_RUN STOPPED_RUN/replay.json`, then run `node bin/audit-usage.mjs --partial STOPPED_RUN`. The audit binds the exact journal. It retains each interrupted actor's reservation and any complete usage receipts while leaving its case unscored. OpenAI reconciles recorded token charges against reservations. Eve reports recorded model-step tokens and retains the full session reservation in its liability total. These totals describe the retained journal. [Interrupted usage verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-19-partial-usage-verification-json)
 
 ## Joint factor study
 
@@ -257,10 +257,12 @@ GPT‑5 mini passed 19/24 cases in the OpenAI Agents SDK study. The judge task f
 
 Add `--structured-final` to seal the task schemas in the plan and apply them to final decisions. The structured Eve study passed 22 cases on its first attempt and passed both outstanding cases after requiring a tool call on those two decisions. Final actors can use their allocated evidence tools and skills before replying. [Structured final study](docs/results/2026/11-18/eve-parallel-structured-final.md)
 
-New structured runs seal the `unique-exact-fields-v2` grader. The final JSON object must have the expected fields and values, with every object key appearing once. Extra or repeated fields score as failures. The archive records whether the field set matched and whether all keys were unique. Replay uses the grader sealed in each plan. Paired comparisons require the same grader. [Unique field verification](docs/results/2026/11-19/unique-final-fields-verification.json)
+New structured runs seal the `unique-exact-fields-v2` grader. The final JSON object must have the expected fields and values, with every object key appearing once. Extra or repeated fields score as failures. The archive records whether the field set matched and whether all keys were unique. Replay uses the grader sealed in each plan. Paired comparisons require the same grader. [Unique field verification (archive)](SOURCES.md#archive-multi-agent-architectures-docs-results-2026-11-19-unique-final-fields-verification-json)
 
 ```sh
 node --env-file=/path/to/provider.env bin/run.mjs --runtime eve \
   --runtime-module src/eve-kernel-runtime.mjs --joint-factors --architecture parallel-council \
   --structured-final --concurrency 6 --execute --out docs/results/local/eve-joint
 ```
+
+[References](REFERENCES.md) · [Sources](SOURCES.md) · [Evidence limits](GAPS.md)

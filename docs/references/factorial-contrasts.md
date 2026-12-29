@@ -78,7 +78,7 @@ paired comparison. The same check applies to finished cases inside a
 stopped campaign, and an interrupted case can supply a valid prefix of
 the workflow. This uses the journal order and requires no wall-clock
 measurements.
-[CLI regression](../../test/compare-factor-runs.test.mjs) · [Lab verification](../../../lab/docs/results/2026/11-25/completed-actor-stage-barriers.md)
+[CLI regression](../../test/compare-factor-runs.test.mjs) · [Lab verification (archive)](../../SOURCES.md#archive-lab-docs-results-2026-11-25-completed-actor-stage-barriers-md)
 
 ## Keep an unscored case out of the numerator
 
@@ -97,7 +97,7 @@ prove that a separate replay report transcribed those outcomes correctly.
 The original v2 router replay has one documented conversion. A completed
 router reply outside the registered menu is reconstructed as a graded
 `invalid_route` failure. Its archived actor receipt still counts toward usage.
-[Outcome validation and cross-run evidence](../../../lab/docs/results/2026/11-20/architecture-outcome-consistency.md)
+[Outcome validation and cross-run evidence (archive)](../../SOURCES.md#archive-lab-docs-results-2026-11-20-architecture-outcome-consistency-md)
 
 ## Account for an overrun in an unscored case
 
@@ -126,7 +126,7 @@ The versioned plan requires input and output bounds on each
 reservation. The audit recomputes its quote, matches the actual tokens
 to their charge, and links an overrun to an interrupted or failed actor.
 The same receipt survives a journal cut immediately after settlement.
-[Regression and historical replay](../../../lab/docs/results/2026/11-21/architecture-usage-overrun.md)
+[Regression and historical replay (archive)](../../SOURCES.md#archive-lab-docs-results-2026-11-21-architecture-usage-overrun-md)
 
 ## Reproduce the checks
 
@@ -143,4 +143,4 @@ of pass, fail and unscored across the eight profiles. The CLI test exercises
 the actual actor trace, grader and sealed plan. One binary outcome per
 profile measures that task under the recorded conditions. Repeated runs
 and a broader set of tasks are needed to assess variability and transfer.
-[Verification report](../../../lab/docs/results/2026/11-20/architecture-factorial-coverage.md) · [Replication and randomization](https://itl.nist.gov/div898/handbook/pri/section3/pri3332.htm)
+[Verification report (archive)](../../SOURCES.md#archive-lab-docs-results-2026-11-20-architecture-factorial-coverage-md) · [Replication and randomization](https://itl.nist.gov/div898/handbook/pri/section3/pri3332.htm)

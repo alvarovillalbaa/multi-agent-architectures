@@ -28,4 +28,4 @@ env -i PATH="$PATH" node bin/task-architecture.mjs replay \
   --input "$study/example-task-plan.json" --evidence "$study/example-run.json"
 ```
 
-The example adjusts a future review graph by adding a counterexample worker and an arbiter. The CLI uses scripted actors for local execution. The separate live runner uses the tested Gateway adapter for the author, replanner, and workers. [Example input](../results/2026/12-04/composable-task-plan-v1/example-task-plan.json)
+The example adjusts a future review graph by adding a counterexample worker and an arbiter. The CLI uses scripted actors for local execution. The separate live runner uses the tested Gateway adapter for the author, replanner, and workers. [Example input (archive)](../../SOURCES.md#archive-multi-agent-architectures-docs-results-2026-12-04-composable-task-plan-v1-example-task-plan-json)
